@@ -6,6 +6,8 @@
 
 An independent Windows service prototype for ATOL cash registers. Reproduce interrupted receipts and recovery with a Go simulator. Lab use only. Contributions and issue reports in Russian or English are welcome.
 
+**[Чек-лист для разработчиков кассового ПО](docs/failure-scenarios.md)** включает 92 сценария сбоев Windows, драйвера, сети, USB, Bluetooth и печати. Для каждого указано, как воспроизвести ситуацию и по каким признакам проверить результат.
+
 ## Зачем мы начали
 
 Представьте, что кассир принял оплату. Лента пошла, питание пропало, а программа так и не получила ответ. В какой момент можно считать чек зарегистрированным? Если отправить продажу повторно, в фискальном накопителе могут оказаться два документа. Если сразу показать успех, можно скрыть незавершённую операцию.
