@@ -18,7 +18,7 @@ func isTrainingReceipt(index int) bool { return index == 1 || index == 2 }
 
 // Return the approved document. Never forward the original JSON to another
 // parser that could interpret duplicate keys differently.
-func trainingDocument(cmd command, index int, marker string) object {
+func trainingDocument(cmd command, index int) object {
 	if index < 0 || index >= len(trainingKinds) || cmd.Device != benchDevice || cmd.Action != "submit" ||
 		cmd.Guard != nil || cmd.Expires != nil || cmd.Serial != "" || cmd.Request == nil || cmd.ID != cmd.Request.UUID ||
 		!uuidPattern.MatchString(cmd.ID) || len(cmd.Request.Tasks) != 1 {
@@ -32,7 +32,7 @@ func trainingDocument(cmd command, index int, marker string) object {
 	if isTrainingReceipt(index) {
 		expected["ignoreNonFiscalPrintErrors"] = false
 		expected["taxationType"] = "usnIncome"
-		expected["items"] = []any{object{"type": "position", "name": "ТЕСТ Росли" + marker, "quantity": float64(1), "price": float64(1), "amount": float64(1), "tax": object{"type": "none"}, "paymentMethod": "fullPayment", "paymentObject": "commodity"}}
+		expected["items"] = []any{object{"type": "position", "name": "ТЕСТ Росли", "quantity": float64(1), "price": float64(1), "amount": float64(1), "tax": object{"type": "none"}, "paymentMethod": "fullPayment", "paymentObject": "commodity"}}
 		expected["payments"] = []any{object{"type": "cash", "sum": float64(1)}}
 		expected["total"] = float64(1)
 	}

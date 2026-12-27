@@ -26,10 +26,7 @@ var (
 )
 
 func (s *SessionTicket) Roots(now time.Time) *x509.CertPool {
-	if s != nil && s.Native != "" && (s.Driver || s.Recovery || !s.nativeTrial()) {
-		return nil
-	}
-	if s == nil || (s.Recovery && s.Driver) || !sessionID.MatchString(s.PublicID) || !hex64.MatchString(s.Token) || !hex64.MatchString(s.FNTag) ||
+	if s == nil || !s.nativeTrial() || !sessionID.MatchString(s.PublicID) || !hex64.MatchString(s.Token) || !hex64.MatchString(s.FNTag) ||
 		s.Expires <= now.Unix() || s.Expires > now.Add(15*time.Minute).Unix() {
 		return nil
 	}

@@ -5,9 +5,9 @@ package main
 
 import (
 	"context"
-	"github.com/annv1980/rosli-atol-agent/internal/hardware"
 	"os"
 
+	"github.com/annv1980/rosli-atol-agent/internal/hardware"
 	"golang.org/x/sys/windows/svc"
 )
 

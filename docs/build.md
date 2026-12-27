@@ -2,7 +2,7 @@
 
 ## Без кассы
 
-Установите Git и Go 1.26 или новее. Тестовые устройства реализованы в Go внутри `internal/relay`. По умолчанию адаптер для Windows исключён из сборки. Тест выдачи временного билета использует тестовый TLS-сервер на локальном интерфейсе. Доступ к облачным сервисам, базе или физическому USB не нужен.
+Установите Git и Go 1.26 или новее. Тестовые устройства реализованы в Go внутри `internal/relay`. По умолчанию адаптер для Windows исключён из сборки. Тесты выдачи временного билета и сетевого обмена используют тестовый TLS-сервер на локальном интерфейсе. Доступ к облачным сервисам, базе или физическому USB не нужен.
 
 ```sh
 go test -count=1 ./...
@@ -15,6 +15,7 @@ go test -count=1 -race ./...
 | Сценарий | Команда из корня проекта |
 | --- | --- |
 | Сбой дочернего процесса до и после создания документа | `go test -v -count=1 ./internal/relay -run TestNativeDetachedChildMayOnlyRecoverSameReceipt` |
+| Обрезанное подтверждение по HTTPS | `go test -v -count=1 ./internal/relay -run TestExchangeLostAcknowledgement` |
 | Обрыв связи и повторные чтения | `go test -v -count=1 ./internal/relay -run TestNativeLinkLossNoResubmitAfterRestart` |
 | Перезапуск после сохранения результата | `go test -v -count=1 ./internal/relay -run TestNativeSavedResultNeedsNoDriver` |
 | Повреждение журнала | `go test -v -count=1 ./internal/relay -run TestNativeCorruptOrUnwritableLedger` |

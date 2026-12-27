@@ -49,7 +49,7 @@ func (s *nativeSession) runDocument(cmd command) bool {
 	j := nativeJob{Action: "recover", ID: cmd.ID, Index: s.index, Base: s.base, Shift: s.shift}
 	if cmd.Action == "submit" {
 		j.Action, j.Task = "submit", &cmd
-		if s.stopped || s.pending != "" || trainingDocument(cmd, s.index, "") == nil || !s.save("intent", cmd.ID, nativeAnswer{}) {
+		if s.stopped || s.pending != "" || trainingDocument(cmd, s.index) == nil || !s.save("intent", cmd.ID, nativeAnswer{}) {
 			return false
 		}
 	} else if s.pending != cmd.ID || !s.save("recover", cmd.ID, nativeAnswer{}) {

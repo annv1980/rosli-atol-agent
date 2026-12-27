@@ -53,7 +53,7 @@ func (j nativeJob) document() object {
 	if c == nil || j.ID != c.ID {
 		return nil
 	}
-	doc := trainingDocument(*c, j.Index, "")
+	doc := trainingDocument(*c, j.Index)
 	if doc == nil || !isTrainingReceipt(j.Index) {
 		return doc
 	}

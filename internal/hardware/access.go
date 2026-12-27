@@ -1,9 +1,7 @@
 // Package hardware handles temporary access for the Windows test builds.
 package hardware
 
-import (
-	"regexp"
-)
+import "regexp"
 
 const (
 	AccessFile = "access.dpapi"

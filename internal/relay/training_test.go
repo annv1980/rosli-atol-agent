@@ -22,23 +22,23 @@ func trialCommand(index int) command {
 
 func TestTrainingTaskScope(t *testing.T) {
 	for i := range trainingKinds {
-		if trainingDocument(trialCommand(i), i, "") == nil {
+		if trainingDocument(trialCommand(i), i) == nil {
 			t.Fatal("missing approved task")
 		}
-		if trainingDocument(trialCommand(i), (i+1)%4, "") != nil {
+		if trainingDocument(trialCommand(i), (i+1)%4) != nil {
 			t.Fatal("wrong order")
 		}
 	}
 	for _, replacement := range [][2]string{{`"total":1`, `"total":2`}, {"cash", "electronically"}, {"sell", "sellReturn"}, {"ТЕСТ Росли", "Роза"}, {"commodity", "service"}, {`"type":"sell"`, `"type":"sell","extra":true`}} {
 		cmd := trialCommand(1)
 		cmd.Request.Tasks[0] = json.RawMessage(strings.Replace(trainingReceipt, replacement[0], replacement[1], 1))
-		if trainingDocument(cmd, 1, "") != nil {
+		if trainingDocument(cmd, 1) != nil {
 			t.Fatal(replacement)
 		}
 	}
 	cmd := trialCommand(1)
 	cmd.Request.UUID = id
-	if trainingDocument(cmd, 1, "") != nil {
+	if trainingDocument(cmd, 1) != nil {
 		t.Fatal("wrong task")
 	}
 }

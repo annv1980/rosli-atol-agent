@@ -27,9 +27,7 @@ var (
 )
 
 type Connection struct {
-	ExchangeURL, Token string
-
-	Serial string
+	ExchangeURL, Token, Serial string
 }
 
 type command struct {
@@ -54,10 +52,16 @@ type relay struct {
 	pending []reply
 }
 
-func newRelay(conn Connection) *relay {
-	return &relay{conn: conn, pending: []reply{},
-		http: &http.Client{Timeout: 15 * time.Second, Transport: &http.Transport{DisableCompression: true},
-			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
+func newTrainingRelay(conn Connection, roots *x509.CertPool) *relay {
+	client := &http.Client{
+		Timeout: 15 * time.Second,
+		Transport: &http.Transport{
+			DisableCompression: true,
+			TLSClientConfig:    &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12},
+		},
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	return &relay{conn: conn, pending: []reply{}, http: client}
 }
 
 func (r *relay) exchangeWith(ctx context.Context, process func(context.Context, []command)) bool {
@@ -117,12 +121,6 @@ func parseCommands(raw []byte) ([]command, bool) {
 		}
 	}
 	return body.Commands, true
-}
-
-func newTrainingRelay(conn Connection, roots *x509.CertPool) *relay {
-	r := newRelay(conn)
-	r.http.Transport.(*http.Transport).TLSClientConfig = &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12}
-	return r
 }
 
 // RawMessage preserves decimal amounts and item quantities as issued by Laravel.
