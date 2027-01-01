@@ -64,14 +64,20 @@ go build -trimpath -ldflags="-s -w -H=windowsgui" -o "$setup" ./cmd/setup
 # One copy of the origin table per program. The setup also contains the worker.
 check_origins() {
  path=/api/v1/integrations/atol/
- test "$(grep -aoF "$path" "$1" | wc -l)" -eq "$((3 * $2))"
+ echo "Checking example origins in $1"
+ test "$(grep -aoF "$path" "$1" | wc -l)" -eq "$((3 * $2))" || {
+  echo "Unexpected API origin count in $1" >&2; exit 1;
+ }
  for name in app stage local; do
   test "$(grep -aoF "https://$name.example.invalid$path" "$1" | wc -l)" -eq "$2"
  done
- grep -aFq 'EXAMPLE-PACKAGE/atol-service-v1/' "$1"
+ grep -aFq 'RosliAtolExample' "$1"
 }
 check_origins "cmd/setup/$service" 1
 check_origins "$setup" 2
+# The installer owns the package marker. The service reports its version on exchange.
+grep -aFq 'EXAMPLE-PACKAGE/atol-service-v1/1.0.8/END' "$setup"
+grep -aFq 'EXAMPLE_ATOL_SETUP_V2' "$setup"
 mkdir "$out"
 cp "cmd/setup/$service" "$setup" "$out/"
 cp "$(go env GOROOT)/LICENSE" "$out/LICENSE-Go.txt"

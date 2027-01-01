@@ -123,7 +123,7 @@ func Load(dir string) (agent.Access, error) {
 	return access, nil
 }
 
-const Name = "RosliAtolExample"
+const Name = agent.ServiceName
 const JournalDir = "journal"
 const AccessFile = "access.bin"
 

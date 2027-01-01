@@ -45,14 +45,11 @@ type serviceTransport struct {
 }
 
 func (c Cloud) RunControlled(ctx context.Context, a Access, j Journal, invoke DeviceCall, reload func() (Access, error), controls ServiceControls) {
+	if c.client == nil || c.client.Transport == nil {
+		return
+	}
 	client := *c.client
 	next := client.Transport
-	if next == nil {
-		next = http.DefaultTransport
-		if defaults, ok := next.(*http.Transport); ok {
-			next = defaults.Clone()
-		}
-	}
 	if controls.Activity != nil {
 		if !controls.Activity.Begin(ctx) {
 			return

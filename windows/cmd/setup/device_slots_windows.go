@@ -168,7 +168,7 @@ func switchDevice(ctx context.Context, old, next agent.Access, returning bool, p
 		if _, e := os.Lstat(slot); !os.IsNotExist(e) {
 			return conflict
 		}
-		slot, err = os.MkdirTemp(filepath.Dir(dir), ".RosliAtolExample-stage-")
+		slot, err = os.MkdirTemp(filepath.Dir(dir), "."+windowsservice.Name+"-stage-")
 		if err != nil {
 			return conflict
 		}

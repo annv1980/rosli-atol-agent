@@ -19,7 +19,7 @@ func (r RestartRequest) valid(a Access) bool {
 		(r.Receipt == "" || uuid.MatchString(r.Receipt)) && r.PID != 0 && r.Created > 0
 }
 
-func restartFile(dir string) string { return filepath.Join(dir, "RosliAtolExample.recovery") }
+func restartFile(dir string) string { return filepath.Join(dir, ServiceName+".recovery") }
 
 func LoadRestart(dir string, a Access) (RestartRequest, error) {
 	var request RestartRequest

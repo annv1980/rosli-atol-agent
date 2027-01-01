@@ -13,7 +13,7 @@ import (
 
 // Serializes local service changes even when two elevated setup files were opened.
 func lockInstallation() (func(), error) {
-	name, _ := windows.UTF16PtrFromString("Global\\RosliAtolExample-Installation")
+	name, _ := windows.UTF16PtrFromString("Global\\" + windowsservice.Name + "-Installation")
 	handle, err := windows.CreateMutex(nil, false, name)
 	if err != nil {
 		if handle != 0 {

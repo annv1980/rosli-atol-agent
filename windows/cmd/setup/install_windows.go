@@ -50,7 +50,7 @@ func install(a agent.Access) (agent.Access, error) {
 		return a, err
 	}
 	dir := filepath.Join(root, windowsservice.Name)
-	path := filepath.Join(dir, "RosliAtolExample.exe")
+	path := filepath.Join(dir, serviceFile)
 	m, err := mgr.Connect()
 	if err != nil {
 		return a, err

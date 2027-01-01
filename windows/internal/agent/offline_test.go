@@ -30,9 +30,22 @@ func TestSimulatedPeerIsNotShared(t *testing.T) {
 		seen++
 		return nil, errResponse
 	}))
-	peer.client.Get(expectedAPI)
-	NewCloud().client.Get(expectedAPI)
+	for _, c := range []Cloud{peer, NewCloud()} {
+		if _, err := c.client.Get(expectedAPI); err == nil {
+			t.Fatal("expected a simulated failure")
+		}
+	}
 	if seen != 1 {
 		t.Fatalf("peer received %d calls", seen)
+	}
+}
+
+func TestExampleIdentity(t *testing.T) {
+	if ServiceName != "RosliAtolExample" || Package != "EXAMPLE-PACKAGE/atol-service-v1/"+Version+"/END" {
+		t.Fatal("example namespace changed")
+	}
+	c := Cloud{client: &http.Client{}}
+	if c.post(t.Context(), "check", object{}, nil) != 0 {
+		t.Fatal("missing transport must fail closed")
 	}
 }

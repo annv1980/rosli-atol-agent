@@ -11,7 +11,7 @@ import (
 )
 
 func configureInstallation(p installationPayload) error {
-	if !agent.SelectEnvironment(p.Environment) || !strings.HasPrefix(agent.Package, "EXAMPLE-PACKAGE/atol-service-v1/") {
+	if !agent.SelectEnvironment(p.Environment) || !strings.HasPrefix(agent.Package, agent.PackagePrefix) {
 		return invalidPackage
 	}
 	// This is the elevated process. Paint before even resolving the installation.

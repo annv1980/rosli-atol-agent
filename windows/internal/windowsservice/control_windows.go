@@ -24,7 +24,7 @@ const (
 )
 
 func eventName(pid uint32, cmd svc.Cmd) *uint16 {
-	name, _ := windows.UTF16PtrFromString(fmt.Sprintf("Global\\RosliAtolExample-%d-%d", pid, cmd))
+	name, _ := windows.UTF16PtrFromString(fmt.Sprintf("Global\\%s-%d-%d", Name, pid, cmd))
 	return name
 }
 

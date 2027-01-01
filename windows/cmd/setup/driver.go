@@ -4,6 +4,8 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+
+	"github.com/annv1980/rosli-atol-agent/windows/internal/agent"
 )
 
 type driverSetup struct {
@@ -39,7 +41,7 @@ func (d driverSetup) prepare(root string, first bool) error {
 		return cancelled
 	}
 	d.status.show(checkingPage)
-	tmp, err := os.MkdirTemp(root, "RosliAtolExample-")
+	tmp, err := os.MkdirTemp(root, agent.ServiceName+"-")
 	if err != nil {
 		return driverFolder
 	}

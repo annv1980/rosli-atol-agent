@@ -29,13 +29,13 @@ func (b *binding) restore(dir string, a Access) bool {
 		Active      struct{ Version, SHA256 string }
 		ServerProof string
 	}
-	raw, err := os.ReadFile(filepath.Join(dir, "RosliAtolExample.version"))
+	raw, err := os.ReadFile(filepath.Join(dir, ServiceName+".version"))
 	if err != nil || len(raw) > 2048 || json.Unmarshal(raw, &state) != nil || !a.Valid() {
 		return false
 	}
 	if state.ServerProof == "" {
 		// Setup only. An unbound worker never guesses from a previous file.
-		return matchesLegacy(filepath.Join(dir, "RosliAtolExample.exe"), b.current(), state.Active.Version, state.Active.SHA256)
+		return matchesLegacy(filepath.Join(dir, ServiceName+".exe"), b.current(), state.Active.Version, state.Active.SHA256)
 	}
 	for _, name := range []string{"staging", "production", "local"} {
 		if hmac.Equal([]byte(state.ServerProof), []byte(serverProof(a, name))) {

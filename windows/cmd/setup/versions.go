@@ -19,9 +19,9 @@ import (
 // These are the only files the version switch owns. The access file and
 // the journal are never copied, recreated or moved with the executable.
 const (
-	serviceFile  = "RosliAtolExample.exe"
-	previousFile = "RosliAtolExample.previous"
-	versionFile  = "RosliAtolExample.version"
+	serviceFile  = agent.ServiceName + ".exe"
+	previousFile = agent.ServiceName + ".previous"
+	versionFile  = agent.ServiceName + ".version"
 	imageLimit   = 64 << 20
 	// The old binding-only intent format cannot read digest-bound answers.
 	journalLayout = "digest-intent-v1"

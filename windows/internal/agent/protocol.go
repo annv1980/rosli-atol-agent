@@ -20,7 +20,11 @@ const Version = "1.0.8"
 // ReceiptContract covers per-receipt claims, service_copy_check, service_copy_fd and copy_digest.
 const ReceiptContract = "claim-copy-v1"
 
-var Package = "EXAMPLE-PACKAGE/atol-service-v1/" + Version + "/END"
+// Shared by the installer, file layout, Windows service and control events.
+const ServiceName = "RosliAtolExample"
+const PackagePrefix = "EXAMPLE-PACKAGE/atol-service-v1/"
+
+var Package = PackagePrefix + Version + "/END"
 
 var errResponse = errors.New("invalid response")
 var uuid = regexp.MustCompile("^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
@@ -98,28 +102,6 @@ type exchange struct {
 }
 type Cloud struct{ client *http.Client }
 
-// Source builds have no server. Refuse every real request before DNS, even
-// with an HTTP proxy. Tests supply a synthetic RoundTripper in this package.
-type offlineTransport struct{}
-
-func (offlineTransport) RoundTrip(*http.Request) (*http.Response, error) {
-	return nil, errors.New("offline example: no server configured")
-}
-
-func NewCloud() Cloud {
-	return Cloud{&http.Client{Transport: offlineTransport{}, Timeout: 20 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
-}
-
-// SimulatedCloud attaches a test peer to just this instance. Never replace
-// the process-wide transport or fall back to a real network on nil.
-func SimulatedCloud(peer http.RoundTripper) Cloud {
-	c := NewCloud()
-	if peer != nil {
-		c.client.Transport = peer
-	}
-	return c
-}
-
 func decode(raw []byte, out any) error {
 	d := json.NewDecoder(bytes.NewReader(raw))
 	d.DisallowUnknownFields()
@@ -130,7 +112,7 @@ func decode(raw []byte, out any) error {
 }
 func (c Cloud) post(ctx context.Context, path string, body object, out any) int {
 	api := endpoint(Environment())
-	if api == "" {
+	if api == "" || c.client == nil || c.client.Transport == nil {
 		return 0
 	}
 	data, err := json.Marshal(body)
