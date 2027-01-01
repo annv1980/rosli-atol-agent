@@ -1,0 +1,59 @@
+{
+  "uuid": "51515151-2222-4222-9222-555555555555",
+  "request": [
+    {
+      "type": "sellCorrection",
+      "correctionType": "self",
+      "correctionBaseDate": "2026.12.22",
+      "taxationType": "usnIncome",
+      "operator": {
+        "name": "training"
+      },
+      "payments": [
+        {
+          "type": "cash",
+          "sum": 1400
+        }
+      ],
+      "items": [
+        {
+          "type": "position",
+          "name": "Sample fraction",
+          "quantity": 1.25,
+          "price": 320,
+          "amount": 400,
+          "tax": {
+            "type": "vat5"
+          },
+          "paymentMethod": "fullPayment",
+          "paymentObject": "service"
+        },
+        {
+          "type": "position",
+          "name": "Sample piece",
+          "quantity": 2,
+          "price": 333.33,
+          "amount": 666.66,
+          "tax": {
+            "type": "vat22"
+          },
+          "paymentMethod": "fullPayment",
+          "paymentObject": "commodity"
+        },
+        {
+          "type": "position",
+          "name": "Sample piece",
+          "quantity": 1,
+          "price": 333.34,
+          "amount": 333.34,
+          "tax": {
+            "type": "vat22"
+          },
+          "paymentMethod": "fullPayment",
+          "paymentObject": "commodity"
+        }
+      ],
+      "total": 1400
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "open_shift": {
+    "fiscalParams": {
+      "fiscalDocumentNumber": 10,
+      "fnNumber": "1111111111111111",
+      "registrationNumber": "2222222222222222",
+      "fnsUrl": "",
+      "fiscalDocumentDateTime": "2000-01-02T03:04:05+03:00",
+      "fiscalDocumentSign": "123456",
+      "shiftNumber": 3
+    },
+    "warnings": {
+      "recovered": true
+    }
+  },
+  "close_shift": {
+    "fiscalParams": {
+      "fiscalDocumentNumber": 10,
+      "fnNumber": "1111111111111111",
+      "registrationNumber": "2222222222222222",
+      "fnsUrl": "",
+      "fiscalDocumentDateTime": "2000-01-02T03:04:05+03:00",
+      "fiscalDocumentSign": "123456",
+      "shiftNumber": 3,
+      "receiptsCount": 1
+    },
+    "warnings": {
+      "recovered": true
+    }
+  },
+  "receipt": {
+    "fiscalParams": {
+      "fiscalDocumentNumber": 10,
+      "fnNumber": "1111111111111111",
+      "registrationNumber": "2222222222222222",
+      "fnsUrl": "",
+      "fiscalDocumentDateTime": "2000-01-02T03:04:05+03:00",
+      "fiscalDocumentSign": "123456",
+      "total": 12.5,
+      "shiftNumber": 3,
+      "fiscalReceiptNumber": 1
+    },
+    "warnings": {
+      "recovered": true
+    }
+  }
+}
